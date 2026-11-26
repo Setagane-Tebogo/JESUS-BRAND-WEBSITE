@@ -1,0 +1,7 @@
+/config/database.local.php
+/uploads/*
+!/uploads/events/.gitkeep
+!/uploads/gallery/.gitkeep
+!/uploads/products/.gitkeep
+!/uploads/music/.gitkeep
+.env
