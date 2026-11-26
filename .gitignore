@@ -1,5 +1,6 @@
 /config/database.local.php
 /uploads/*
+!/uploads/.htaccess
 !/uploads/events/.gitkeep
 !/uploads/gallery/.gitkeep
 !/uploads/products/.gitkeep
