@@ -1,8 +1,12 @@
 /config/database.local.php
 /uploads/*
 !/uploads/.htaccess
+!/uploads/events/
 !/uploads/events/.gitkeep
+!/uploads/gallery/
 !/uploads/gallery/.gitkeep
+!/uploads/products/
 !/uploads/products/.gitkeep
+!/uploads/music/
 !/uploads/music/.gitkeep
 .env
