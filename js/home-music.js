@@ -1,29 +1,36 @@
-const musicEscape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const musicEscape = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
 
 const homeMusicReleases = [
   {
-    title: 'Sebopiwa',
-    release_type: 'single',
-    cover_image: 'assets/Our%20Music/Sebopiwa.png',
-    background_video: 'assets/Our%20Music/Sebopiwa%20Video.mp4'
+    title: "Sebopiwa",
+    release_type: "single",
+    cover_image: "assets/Our%20Music/Sebopiwa.png",
+    background_video: "assets/Our%20Music/Sebopiwa%20Video.mp4",
   },
   {
-    title: 'Prayer',
-    release_type: 'single',
-    cover_image: 'assets/Our%20Music/Prayer.png',
-    background_video: 'assets/Our%20Music/Prayer-Video.mp4'
+    title: "Prayer",
+    release_type: "single",
+    cover_image: "assets/Our%20Music/Prayer.png",
+    background_video: "assets/Our%20Music/Prayer-Video.mp4",
   },
   {
-    title: 'O-ntekane',
-    release_type: 'single',
-    cover_image: 'assets/Our%20Music/O-ntekane.png',
-    background_video: 'assets/Our%20Music/O-ntekane-video.mp4'
-  }
+    title: "O-ntekane",
+    release_type: "single",
+    cover_image: "assets/Our%20Music/O-ntekane.png",
+    background_video: "assets/Our%20Music/O-ntekane-video.mp4",
+  },
 ];
 
-const carousel = document.querySelector('#music-carousel');
+const carousel = document.querySelector("#music-carousel");
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   renderCarousel(homeMusicReleases);
 });
 
@@ -48,45 +55,45 @@ function renderCarousel(releases) {
       <span class="music-carousel__count" aria-live="polite"></span>
     </div>`;
 
-  const deck = carousel.querySelector('.music-carousel__deck');
-  const pagination = carousel.querySelector('.music-carousel__pagination');
-  const backdrops = carousel.querySelector('.music-carousel__backdrops');
-  const backgroundMessage = carousel.querySelector('.music-carousel__message');
+  const deck = carousel.querySelector(".music-carousel__deck");
+  const pagination = carousel.querySelector(".music-carousel__pagination");
+  const backdrops = carousel.querySelector(".music-carousel__backdrops");
+  const backgroundMessage = carousel.querySelector(".music-carousel__message");
   const cards = releases.map((release, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'music-carousel__card';
-    card.setAttribute('aria-label', `Show ${release.title}`);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "music-carousel__card";
+    card.setAttribute("aria-label", `Show ${release.title}`);
     card.dataset.index = String(index);
-    const cover = document.createElement('img');
+    const cover = document.createElement("img");
     cover.src = release.cover_image;
     cover.alt = `${release.title} cover art`;
-    cover.loading = 'lazy';
+    cover.loading = "lazy";
     card.append(cover);
     deck.append(card);
 
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'music-carousel__dot';
-    dot.setAttribute('aria-label', `Go to ${release.title}`);
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "music-carousel__dot";
+    dot.setAttribute("aria-label", `Go to ${release.title}`);
     dot.dataset.index = String(index);
     pagination.append(dot);
     return card;
   });
   const slots = [0, 1].map(() => {
-    const layer = document.createElement('div');
-    layer.className = 'music-carousel__backdrop';
-    const video = document.createElement('video');
-    video.className = 'music-carousel__video';
+    const layer = document.createElement("div");
+    layer.className = "music-carousel__backdrop";
+    const video = document.createElement("video");
+    video.className = "music-carousel__video";
     video.muted = true;
     video.loop = true;
     video.autoplay = true;
     video.playsInline = true;
-    video.preload = 'auto';
-    video.setAttribute('aria-hidden', 'true');
+    video.preload = "auto";
+    video.setAttribute("aria-hidden", "true");
     layer.append(video);
     backdrops.append(layer);
-    return {layer, video};
+    return { layer, video };
   });
 
   let activeIndex = 0;
@@ -98,28 +105,48 @@ function renderCarousel(releases) {
     cards.forEach((card, index) => {
       let offset = (index - activeIndex + cards.length) % cards.length;
       if (offset > cards.length / 2) offset -= cards.length;
-      card.classList.toggle('is-active', offset === 0);
-      card.classList.toggle('is-previous', offset === -1);
-      card.classList.toggle('is-next', offset === 1);
+      card.classList.toggle("is-active", offset === 0);
+      card.classList.toggle("is-previous", offset === -1);
+      card.classList.toggle("is-next", offset === 1);
       card.hidden = offset < -1 || offset > 1;
-      card.setAttribute('aria-current', offset === 0 ? 'true' : 'false');
+      card.setAttribute("aria-current", offset === 0 ? "true" : "false");
     });
-    pagination.querySelectorAll('.music-carousel__dot').forEach((dot, index) => {
-      dot.classList.toggle('is-active', index === activeIndex);
-      dot.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
-    });
-    carousel.querySelector('[data-release-type]').textContent = releases[activeIndex].release_type || 'Release';
-    carousel.querySelector('[data-release-title]').textContent = releases[activeIndex].title;
-    carousel.querySelector('[data-release-description]').textContent = releases[activeIndex].description || '';
-    carousel.querySelector('.music-carousel__count').textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(releases.length).padStart(2, '0')}`;
-    renderReleaseLinks(releases[activeIndex], carousel.querySelector('[data-release-links]'));
+    pagination
+      .querySelectorAll(".music-carousel__dot")
+      .forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === activeIndex);
+        dot.setAttribute(
+          "aria-current",
+          index === activeIndex ? "true" : "false",
+        );
+      });
+    carousel.querySelector("[data-release-type]").textContent =
+      releases[activeIndex].release_type || "Release";
+    carousel.querySelector("[data-release-title]").textContent =
+      releases[activeIndex].title;
+    carousel.querySelector("[data-release-description]").textContent =
+      releases[activeIndex].description || "";
+    carousel.querySelector(".music-carousel__count").textContent =
+      `${String(activeIndex + 1).padStart(2, "0")} / ${String(releases.length).padStart(2, "0")}`;
+    renderReleaseLinks(
+      releases[activeIndex],
+      carousel.querySelector("[data-release-links]"),
+    );
     showBackground(releases[activeIndex]);
     scheduleNext();
   }
 
   function renderReleaseLinks(release, container) {
-    const links = [['spotify_url', 'LISTEN ON SPOTIFY'], ['apple_music_url', 'APPLE MUSIC']].filter(([field]) => release[field]);
-    container.innerHTML = links.map(([field, label]) => `<a href="${musicEscape(release[field])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
+    const links = [
+      ["spotify_url", "LISTEN ON SPOTIFY"],
+      ["apple_music_url", "APPLE MUSIC"],
+    ].filter(([field]) => release[field]);
+    container.innerHTML = links
+      .map(
+        ([field, label]) =>
+          `<a href="${musicEscape(release[field])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`,
+      )
+      .join("");
   }
 
   function showBackground(release) {
@@ -128,25 +155,25 @@ function renderCarousel(releases) {
     const slot = slots[nextSlotIndex];
     const previousSlot = visibleSlot === -1 ? null : slots[visibleSlot];
     backgroundMessage.hidden = true;
-    slot.layer.classList.remove('is-active');
+    slot.layer.classList.remove("is-active");
     slot.video.pause();
-    slot.video.removeAttribute('src');
+    slot.video.removeAttribute("src");
     slot.video.load();
-    slot.video.classList.remove('is-playing');
+    slot.video.classList.remove("is-playing");
 
     const showVideoError = () => {
       if (currentRequest !== requestId) return;
       requestId += 1;
       slot.video.pause();
-      slot.video.removeAttribute('src');
+      slot.video.removeAttribute("src");
       slot.video.load();
-      slot.video.classList.remove('is-playing');
+      slot.video.classList.remove("is-playing");
       if (previousSlot) {
-        previousSlot.layer.classList.remove('is-active');
+        previousSlot.layer.classList.remove("is-active");
         previousSlot.video.pause();
-        previousSlot.video.removeAttribute('src');
+        previousSlot.video.removeAttribute("src");
         previousSlot.video.load();
-        previousSlot.video.classList.remove('is-playing');
+        previousSlot.video.classList.remove("is-playing");
       }
       visibleSlot = -1;
       backgroundMessage.textContent = `The background video for ${release.title} could not be played.`;
@@ -156,15 +183,15 @@ function renderCarousel(releases) {
     const activate = () => {
       if (currentRequest !== requestId) return;
       backgroundMessage.hidden = true;
-      slot.layer.classList.add('is-active');
-      slot.video.classList.add('is-playing');
+      slot.layer.classList.add("is-active");
+      slot.video.classList.add("is-playing");
       visibleSlot = nextSlotIndex;
       if (previousSlot) {
         window.setTimeout(() => {
           if (previousSlot === slots[visibleSlot]) return;
-          previousSlot.layer.classList.remove('is-active');
+          previousSlot.layer.classList.remove("is-active");
           previousSlot.video.pause();
-          previousSlot.video.removeAttribute('src');
+          previousSlot.video.removeAttribute("src");
           previousSlot.video.load();
         }, 1100);
       }
@@ -173,13 +200,16 @@ function renderCarousel(releases) {
     slot.video.src = release.background_video;
     slot.video.load();
     const fallbackTimer = window.setTimeout(showVideoError, 6000);
-    slot.video.play().then(() => {
-      window.clearTimeout(fallbackTimer);
-      activate();
-    }).catch(() => {
-      window.clearTimeout(fallbackTimer);
-      showVideoError();
-    });
+    slot.video
+      .play()
+      .then(() => {
+        window.clearTimeout(fallbackTimer);
+        activate();
+      })
+      .catch(() => {
+        window.clearTimeout(fallbackTimer);
+        showVideoError();
+      });
   }
 
   function scheduleNext() {
@@ -195,22 +225,26 @@ function renderCarousel(releases) {
     updateCarousel();
   }
 
-  carousel.querySelector('.music-carousel__arrow--previous').addEventListener('click', () => navigate(-1));
-  carousel.querySelector('.music-carousel__arrow--next').addEventListener('click', () => navigate(1));
-  deck.addEventListener('click', event => {
-    const card = event.target.closest('[data-index]');
+  carousel
+    .querySelector(".music-carousel__arrow--previous")
+    .addEventListener("click", () => navigate(-1));
+  carousel
+    .querySelector(".music-carousel__arrow--next")
+    .addEventListener("click", () => navigate(1));
+  deck.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-index]");
     if (card && Number(card.dataset.index) !== activeIndex) {
       activeIndex = Number(card.dataset.index);
       updateCarousel();
     }
   });
-  pagination.addEventListener('click', event => {
-    const dot = event.target.closest('[data-index]');
+  pagination.addEventListener("click", (event) => {
+    const dot = event.target.closest("[data-index]");
     if (dot) {
       activeIndex = Number(dot.dataset.index);
       updateCarousel();
     }
   });
-  document.addEventListener('visibilitychange', scheduleNext);
+  document.addEventListener("visibilitychange", scheduleNext);
   updateCarousel();
 }
