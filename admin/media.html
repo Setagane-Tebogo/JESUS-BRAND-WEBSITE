@@ -1,1 +1,90 @@
-<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Media & services | Jesus Brand Admin</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head><body class="admin-body"><aside class="admin-sidebar"><a class="admin-brand" href="../index.html"><img class="brand-logo" src="../jesus_brand.png" alt="Jesus Brand"></a><nav><a href="dashboard.html">Overview</a><a href="events.html">Events</a><a class="selected" href="media.html">Media & services</a><a href="music.html">Music</a><a href="products.html">Products</a><a href="bookings.html">Bookings</a><a href="messages.html">Messages</a><a href="settings.html">Settings</a></nav><button data-logout>Sign out</button></aside><main class="admin-main"><header><div><p class="eyebrow">CONTENT</p><h1>Media & services</h1></div><a href="../about.html" target="_blank">Preview ↗</a></header><p class="admin-status" role="status"></p><section class="admin-panel"><h2>Upload image</h2><form id="upload-form" class="editor-form"><label>Collection<select name="kind"><option value="gallery">Gallery</option><option value="events">Events</option><option value="products">Products</option><option value="music">Music artwork</option></select></label><label>Image (JPG, PNG, WebP · max 5 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label><button>Upload image</button></form><p data-upload-result></p></section><section class="admin-panel"><h2>Add or update service / member profile</h2><p class="admin-note">Choose a content type and complete the matching fields. IDs can be entered to edit an existing record.</p><form id="content-form" class="editor-form"><label>Content type<select name="type"><option value="service">Service</option><option value="member">Group member</option></select></label><label>Record ID (leave blank to add)<input name="id" type="number" min="1"></label><label>Title / name<input name="title" required maxlength="180"></label><label>Slug (services)<input name="slug" maxlength="180"></label><label>Role (members)<input name="role" maxlength="120"></label><label>Image path<input name="image_path" maxlength="500"></label><label class="wide">Description / bio<textarea name="description" rows="3" maxlength="5000"></textarea></label><label class="check-label"><input type="checkbox" name="is_published" checked> Published</label><button>Save content</button></form></section><div id="admin-list" class="admin-table-wrap"></div></main></body></html>
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Media & services | Jesus Brand Admin</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="../index.html"
+        ><img class="brand-logo" src="../jesus_brand.png" alt="Jesus Brand"
+      /></a>
+      <nav>
+        <a href="dashboard.html">Overview</a><a href="events.html">Events</a
+        ><a class="selected" href="media.html">Media & services</a
+        ><a href="music.html">Music</a><a href="products.html">Products</a
+        ><a href="bookings.html">Bookings</a><a href="messages.html">Messages</a
+        ><a href="settings.html">Settings</a>
+      </nav>
+      <button data-logout>Sign out</button>
+    </aside>
+    <main class="admin-main">
+      <header>
+        <div>
+          <p class="eyebrow">CONTENT</p>
+          <h1>Media & services</h1>
+        </div>
+        <a href="../about.html" target="_blank">Preview ↗</a>
+      </header>
+      <p class="admin-status" role="status"></p>
+      <section class="admin-panel">
+        <h2>Upload image</h2>
+        <form id="upload-form" class="editor-form">
+          <label
+            >Collection<select name="kind">
+              <option value="gallery">Gallery</option>
+              <option value="events">Events</option>
+              <option value="products">Products</option>
+              <option value="music">Music artwork</option>
+            </select></label
+          ><label
+            >Image (JPG, PNG, WebP · max 5 MB)<input
+              type="file"
+              name="image"
+              accept="image/jpeg,image/png,image/webp"
+              required /></label
+          ><button>Upload image</button>
+        </form>
+        <p data-upload-result></p>
+      </section>
+      <section class="admin-panel">
+        <h2>Add or update service / member profile</h2>
+        <p class="admin-note">
+          Choose a content type and complete the matching fields. IDs can be
+          entered to edit an existing record.
+        </p>
+        <form id="content-form" class="editor-form">
+          <label
+            >Content type<select name="type">
+              <option value="service">Service</option>
+              <option value="member">Group member</option>
+            </select></label
+          ><label
+            >Record ID (leave blank to add)<input
+              name="id"
+              type="number"
+              min="1" /></label
+          ><label
+            >Title / name<input name="title" required maxlength="180" /></label
+          ><label>Slug (services)<input name="slug" maxlength="180" /></label
+          ><label>Role (members)<input name="role" maxlength="120" /></label
+          ><label>Image path<input name="image_path" maxlength="500" /></label
+          ><label class="wide"
+            >Description / bio<textarea
+              name="description"
+              rows="3"
+              maxlength="5000"
+            ></textarea></label
+          ><label class="check-label"
+            ><input type="checkbox" name="is_published" checked />
+            Published</label
+          ><button>Save content</button>
+        </form>
+      </section>
+      <div id="admin-list" class="admin-table-wrap"></div>
+    </main>
+  </body>
+</html>

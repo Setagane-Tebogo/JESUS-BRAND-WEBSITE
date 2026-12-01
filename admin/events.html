@@ -1,1 +1,64 @@
-<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Events | Jesus Brand Admin</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head><body class="admin-body"><aside class="admin-sidebar"><a class="admin-brand" href="../index.html"><img class="brand-logo" src="../jesus_brand.png" alt="Jesus Brand"></a><nav><a href="dashboard.html">Overview</a><a class="selected" href="events.html">Events</a><a href="media.html">Media & services</a><a href="music.html">Music</a><a href="products.html">Products</a><a href="bookings.html">Bookings</a><a href="messages.html">Messages</a><a href="settings.html">Settings</a></nav><button data-logout>Sign out</button></aside><main class="admin-main"><header><div><p class="eyebrow">CONTENT</p><h1>Events</h1></div><a href="../events.html" target="_blank">Preview ↗</a></header><p class="admin-status" role="status"></p><form id="event-form" class="editor-form"><input type="hidden" name="id"><label>Event title<input name="title" required maxlength="180"></label><label>Date<input name="event_date" type="date" required></label><label>Time<input name="event_time" type="time"></label><label>Venue<input name="venue" required maxlength="180"></label><label>City<input name="city" maxlength="120"></label><label>Poster URL or path<input name="poster" maxlength="500"><small>Upload from Media & Services first, then paste its path.</small></label><label>Ticket URL<input name="ticket_url" type="url" maxlength="500"></label><label class="wide">Description<textarea name="description" rows="3" maxlength="5000"></textarea></label><label class="check-label"><input type="checkbox" name="is_published"> Published</label><button type="submit">Save event</button><button type="reset" class="secondary">Clear form</button></form><div id="admin-list" class="admin-table-wrap"></div></main></body></html>
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Events | Jesus Brand Admin</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="../index.html"
+        ><img class="brand-logo" src="../jesus_brand.png" alt="Jesus Brand"
+      /></a>
+      <nav>
+        <a href="dashboard.html">Overview</a
+        ><a class="selected" href="events.html">Events</a
+        ><a href="media.html">Media & services</a><a href="music.html">Music</a
+        ><a href="products.html">Products</a><a href="bookings.html">Bookings</a
+        ><a href="messages.html">Messages</a
+        ><a href="settings.html">Settings</a>
+      </nav>
+      <button data-logout>Sign out</button>
+    </aside>
+    <main class="admin-main">
+      <header>
+        <div>
+          <p class="eyebrow">CONTENT</p>
+          <h1>Events</h1>
+        </div>
+        <a href="../events.html" target="_blank">Preview ↗</a>
+      </header>
+      <p class="admin-status" role="status"></p>
+      <form id="event-form" class="editor-form">
+        <input type="hidden" name="id" /><label
+          >Event title<input name="title" required maxlength="180" /></label
+        ><label>Date<input name="event_date" type="date" required /></label
+        ><label>Time<input name="event_time" type="time" /></label
+        ><label>Venue<input name="venue" required maxlength="180" /></label
+        ><label>City<input name="city" maxlength="120" /></label
+        ><label
+          >Poster URL or path<input name="poster" maxlength="500" /><small
+            >Upload from Media & Services first, then paste its path.</small
+          ></label
+        ><label
+          >Ticket URL<input
+            name="ticket_url"
+            type="url"
+            maxlength="500" /></label
+        ><label class="wide"
+          >Description<textarea
+            name="description"
+            rows="3"
+            maxlength="5000"
+          ></textarea></label
+        ><label class="check-label"
+          ><input type="checkbox" name="is_published" /> Published</label
+        ><button type="submit">Save event</button
+        ><button type="reset" class="secondary">Clear form</button>
+      </form>
+      <div id="admin-list" class="admin-table-wrap"></div>
+    </main>
+  </body>
+</html>

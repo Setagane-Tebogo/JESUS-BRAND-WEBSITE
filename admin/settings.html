@@ -1,1 +1,49 @@
-<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings | Jesus Brand Admin</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head><body class="admin-body"><aside class="admin-sidebar"><a class="admin-brand" href="../index.html"><img class="brand-logo" src="../jesus_brand.png" alt="Jesus Brand"></a><nav><a href="dashboard.html">Overview</a><a href="events.html">Events</a><a href="media.html">Media & services</a><a href="music.html">Music</a><a href="products.html">Products</a><a href="bookings.html">Bookings</a><a href="messages.html">Messages</a><a class="selected" href="settings.html">Settings</a></nav><button data-logout>Sign out</button></aside><main class="admin-main"><header><div><p class="eyebrow">SITE CONFIGURATION</p><h1>Settings</h1></div><a href="../index.html" target="_blank">Preview ↗</a></header><p class="admin-status" role="status"></p><p>Contact details and social profile links can be edited in the <code>site_settings</code> table in phpMyAdmin. This page shows the currently stored values.</p><div id="admin-list" class="admin-table-wrap"></div><section class="admin-panel"><h2>Admin account setup</h2><p>Create the first administrator with PHP’s <code>password_hash()</code> in a local terminal; see README.md. Never store a plain text password.</p></section></main></body></html>
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Settings | Jesus Brand Admin</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="../index.html"
+        ><img class="brand-logo" src="../jesus_brand.png" alt="Jesus Brand"
+      /></a>
+      <nav>
+        <a href="dashboard.html">Overview</a><a href="events.html">Events</a
+        ><a href="media.html">Media & services</a><a href="music.html">Music</a
+        ><a href="products.html">Products</a><a href="bookings.html">Bookings</a
+        ><a href="messages.html">Messages</a
+        ><a class="selected" href="settings.html">Settings</a>
+      </nav>
+      <button data-logout>Sign out</button>
+    </aside>
+    <main class="admin-main">
+      <header>
+        <div>
+          <p class="eyebrow">SITE CONFIGURATION</p>
+          <h1>Settings</h1>
+        </div>
+        <a href="../index.html" target="_blank">Preview ↗</a>
+      </header>
+      <p class="admin-status" role="status"></p>
+      <p>
+        Contact details and social profile links can be edited in the
+        <code>site_settings</code> table in phpMyAdmin. This page shows the
+        currently stored values.
+      </p>
+      <div id="admin-list" class="admin-table-wrap"></div>
+      <section class="admin-panel">
+        <h2>Admin account setup</h2>
+        <p>
+          Create the first administrator with PHP’s
+          <code>password_hash()</code> in a local terminal; see README.md. Never
+          store a plain text password.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
