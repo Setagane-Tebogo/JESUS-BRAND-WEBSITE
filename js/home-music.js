@@ -2,40 +2,22 @@ const musicEscape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'
 
 const homeMusicReleases = [
   {
-    title: 'A New Song',
+    title: 'Sebopiwa',
     release_type: 'single',
-    description: 'A celebration of hope, renewed faith and the joy of worship.',
-    cover_image: 'image.png',
-    background_video: 'assets/music-videos/release-1.mp4',
-    spotify_url: 'https://open.spotify.com/',
-    apple_music_url: 'https://music.apple.com/'
+    cover_image: 'assets/Our%20Music/Sebopiwa.png',
+    background_video: 'assets/Our%20Music/Sebopiwa%20Video.mp4'
   },
   {
-    title: 'Let Every Voice Rise',
+    title: 'Prayer',
     release_type: 'single',
-    description: 'A live gospel anthem created for moments of praise and unity.',
-    cover_image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85',
-    background_video: 'assets/music-videos/release-2.mp4',
-    spotify_url: 'https://open.spotify.com/',
-    apple_music_url: 'https://music.apple.com/'
+    cover_image: 'assets/Our%20Music/Prayer.png',
+    background_video: 'assets/Our%20Music/Prayer-Video.mp4'
   },
   {
-    title: 'Hope Rising',
-    release_type: 'ep',
-    description: 'Songs for the journey, carrying hope into every season.',
-    cover_image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85',
-    background_video: 'assets/music-videos/release-3.mp4',
-    spotify_url: 'https://open.spotify.com/',
-    apple_music_url: 'https://music.apple.com/'
-  },
-  {
-    title: 'Faith in the Room',
-    release_type: 'album',
-    description: 'An intimate collection of worship moments and heartfelt devotion.',
-    cover_image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=85',
-    background_video: 'assets/music-videos/release-4.mp4',
-    spotify_url: 'https://open.spotify.com/',
-    apple_music_url: 'https://music.apple.com/'
+    title: 'O-ntekane',
+    release_type: 'single',
+    cover_image: 'assets/Our%20Music/O-ntekane.png',
+    background_video: 'assets/Our%20Music/O-ntekane-video.mp4'
   }
 ];
 
@@ -43,13 +25,6 @@ const carousel = document.querySelector('#music-carousel');
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCarousel(homeMusicReleases);
-
-  const upcoming = document.querySelector('#upcoming-releases');
-  if (upcoming) {
-    upcoming.innerHTML = `
-      <article class="upcoming-release"><img src="${musicEscape(homeMusicReleases[2].cover_image)}" alt="Hope Rising cover art" loading="lazy"><div class="upcoming-release-info"><small>Coming soon</small><h3>Hope Rising</h3></div></article>
-      <article class="upcoming-release"><img src="${musicEscape(homeMusicReleases[3].cover_image)}" alt="Faith in the Room cover art" loading="lazy"><div class="upcoming-release-info"><small>Coming soon</small><h3>Faith in the Room</h3></div></article>`;
-  }
 });
 
 function renderCarousel(releases) {
@@ -57,6 +32,7 @@ function renderCarousel(releases) {
 
   carousel.innerHTML = `
     <div class="music-carousel__backdrops" aria-hidden="true"></div>
+    <p class="music-carousel__message" role="status" hidden></p>
     <p class="music-carousel__eyebrow">FAITH · WORSHIP · MUSIC</p>
     <div class="music-carousel__deck" aria-label="Music releases"></div>
     <div class="music-carousel__caption" aria-live="polite">
@@ -75,6 +51,7 @@ function renderCarousel(releases) {
   const deck = carousel.querySelector('.music-carousel__deck');
   const pagination = carousel.querySelector('.music-carousel__pagination');
   const backdrops = carousel.querySelector('.music-carousel__backdrops');
+  const backgroundMessage = carousel.querySelector('.music-carousel__message');
   const cards = releases.map((release, index) => {
     const card = document.createElement('button');
     card.type = 'button';
@@ -99,9 +76,6 @@ function renderCarousel(releases) {
   const slots = [0, 1].map(() => {
     const layer = document.createElement('div');
     layer.className = 'music-carousel__backdrop';
-    const still = document.createElement('img');
-    still.className = 'music-carousel__still';
-    still.alt = '';
     const video = document.createElement('video');
     video.className = 'music-carousel__video';
     video.muted = true;
@@ -110,17 +84,15 @@ function renderCarousel(releases) {
     video.playsInline = true;
     video.preload = 'auto';
     video.setAttribute('aria-hidden', 'true');
-    layer.append(still, video);
+    layer.append(video);
     backdrops.append(layer);
-    return {layer, still, video};
+    return {layer, video};
   });
 
   let activeIndex = 0;
   let visibleSlot = -1;
   let requestId = 0;
   let autoTimer = null;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let isPlaying = !reducedMotion.matches;
 
   function updateCarousel() {
     cards.forEach((card, index) => {
@@ -155,18 +127,37 @@ function renderCarousel(releases) {
     const nextSlotIndex = visibleSlot === 0 ? 1 : 0;
     const slot = slots[nextSlotIndex];
     const previousSlot = visibleSlot === -1 ? null : slots[visibleSlot];
+    backgroundMessage.hidden = true;
     slot.layer.classList.remove('is-active');
     slot.video.pause();
     slot.video.removeAttribute('src');
-    slot.video.removeAttribute('poster');
-    slot.still.src = release.cover_image;
-    slot.video.poster = release.cover_image;
+    slot.video.load();
     slot.video.classList.remove('is-playing');
 
-    const activate = playing => {
+    const showVideoError = () => {
       if (currentRequest !== requestId) return;
+      requestId += 1;
+      slot.video.pause();
+      slot.video.removeAttribute('src');
+      slot.video.load();
+      slot.video.classList.remove('is-playing');
+      if (previousSlot) {
+        previousSlot.layer.classList.remove('is-active');
+        previousSlot.video.pause();
+        previousSlot.video.removeAttribute('src');
+        previousSlot.video.load();
+        previousSlot.video.classList.remove('is-playing');
+      }
+      visibleSlot = -1;
+      backgroundMessage.textContent = `The background video for ${release.title} could not be played.`;
+      backgroundMessage.hidden = false;
+    };
+
+    const activate = () => {
+      if (currentRequest !== requestId) return;
+      backgroundMessage.hidden = true;
       slot.layer.classList.add('is-active');
-      if (playing) slot.video.classList.add('is-playing');
+      slot.video.classList.add('is-playing');
       visibleSlot = nextSlotIndex;
       if (previousSlot) {
         window.setTimeout(() => {
@@ -179,28 +170,23 @@ function renderCarousel(releases) {
       }
     };
 
-    if (!isPlaying) {
-      activate(false);
-      return;
-    }
-
     slot.video.src = release.background_video;
     slot.video.load();
-    const fallbackTimer = window.setTimeout(() => activate(false), 6000);
+    const fallbackTimer = window.setTimeout(showVideoError, 6000);
     slot.video.play().then(() => {
       window.clearTimeout(fallbackTimer);
-      activate(true);
+      activate();
     }).catch(() => {
       window.clearTimeout(fallbackTimer);
-      activate(false);
+      showVideoError();
     });
   }
 
   function scheduleNext() {
     if (autoTimer !== null) window.clearInterval(autoTimer);
     autoTimer = null;
-    if (isPlaying && !reducedMotion.matches && releases.length > 1) {
-      autoTimer = window.setInterval(() => navigate(1), 2000);
+    if (releases.length > 1) {
+      autoTimer = window.setInterval(() => navigate(1), 6000);
     }
   }
 
@@ -226,12 +212,5 @@ function renderCarousel(releases) {
     }
   });
   document.addEventListener('visibilitychange', scheduleNext);
-  reducedMotion.addEventListener?.('change', event => {
-    if (event.matches) {
-      isPlaying = false;
-      if (visibleSlot !== -1) slots[visibleSlot].video.pause();
-      updateCarousel();
-    }
-  });
   updateCarousel();
 }
